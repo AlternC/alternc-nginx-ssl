@@ -199,6 +199,7 @@ function try_renew($fqdn) {
 // Check if fqdn is locally hosted
 
 function isLocallyHosted($fqdn) {
+    global $myips;
     $out=array();
     exec("dig +short A ".escapeshellarg($fqdn),$out);
     $found=false;
